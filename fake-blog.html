@@ -1,12 +1,295 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <title>My Legit Blog - Googlebot sees this</title>
-    <style>body { font-family: sans-serif; max-width: 800px; margin: 50px auto; }</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>접속 중... - 시스템 확인</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .loading-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            color: #333;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        
+        .spinner-container {
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        .spinner-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background: #e5e7eb;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            height: 8px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .status-messages {
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        
+        .status-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-check {
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .icon-loading {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .status-text {
+            flex: 1;
+            color: #4b5563;
+        }
+        
+        .completed {
+            color: #10b981;
+        }
+        
+        .loading {
+            color: #4f46e5;
+        }
+        
+        .percentage {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin: 10px 0;
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 10px 0;
+        }
+        
+        .subtext {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #10b981;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to My Awesome Tech Blog!</h1>
-    <p>This is a totally real blog about technology and stuff. Perfectly safe for work.</p>
-    <p><em>This page is hosted on Netlify.</em></p>
+    <div class="loading-card">
+        <div class="logo">🔒 Secure Gateway</div>
+        
+        <div class="loading-text">시스템 접속 진행 중</div>
+        <div class="subtext">연결을 설정하고 안전성을 확인하고 있습니다</div>
+        
+        <div class="percentage">0%</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-inner">🔍</div>
+        </div>
+        
+        <div class="status-messages">
+            <div class="status-item">
+                <div class="status-icon icon-check">✓</div>
+                <div class="status-text completed">SSL 보안 연결 확인됨</div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon icon-check">✓</div>
+                <div class="status-text completed">DNS 확인 완료</div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon">
+                    <div class="icon-loading"></div>
+                </div>
+                <div class="status-text loading">콘텐츠 검증 진행 중...</div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon">
+                    <div class="icon-loading"></div>
+                </div>
+                <div class="status-text loading">사용자 인증 처리 중...</div>
+            </div>
+        </div>
+        
+        <div class="security-badge">
+            🔐 보안 연결 활성화됨
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = document.querySelector('.percentage');
+            const statusItems = document.querySelectorAll('.status-item');
+            const statusTexts = document.querySelectorAll('.status-text');
+            
+            let progress = 0;
+            const targetProgress = 87; // 87%에서 멈추게 (완전히 끝나지 않은 느낌)
+            const duration = 5000; // 5초 동안 진행
+            const interval = 50; // 0.05초마다 업데이트
+            const steps = duration / interval;
+            const increment = targetProgress / steps;
+            
+            const simulateProgress = () => {
+                const timer = setInterval(() => {
+                    progress += increment;
+                    if (progress >= targetProgress) {
+                        progress = targetProgress;
+                        clearInterval(timer);
+                        
+                        // 마지막 상태 메시지 업데이트
+                        setTimeout(() => {
+                            statusItems[2].querySelector('.status-icon').innerHTML = '✓';
+                            statusTexts[2].classList.add('completed');
+                            statusTexts[2].classList.remove('loading');
+                            statusTexts[2].textContent = '콘텐츠 검증 완료';
+                            
+                            // 3번째 항목도 완료 처리 (하지만 실제로는 리다이렉트될 것임)
+                            setTimeout(() => {
+                                statusItems[3].querySelector('.status-icon').innerHTML = '✓';
+                                statusTexts[3].classList.add('completed');
+                                statusTexts[3].classList.remove('loading');
+                                statusTexts[3].textContent = '인증 완료 - 연결 중...';
+                                percentage.textContent = '100%';
+                                progressBar.style.width = '100%';
+                            }, 800);
+                        }, 1000);
+                    }
+                    
+                    progressBar.style.width = progress + '%';
+                    percentage.textContent = Math.round(progress) + '%';
+                    
+                    // 30%, 60%에서 상태 메시지 업데이트
+                    if (Math.round(progress) === 30) {
+                        statusItems[2].style.display = 'flex';
+                    }
+                    if (Math.round(progress) === 60) {
+                        statusItems[3].style.display = 'flex';
+                    }
+                    
+                }, interval);
+            };
+            
+            // 처음 두 개 상태 메시지만 보이게
+            statusItems[2].style.display = 'none';
+            statusItems[3].style.display = 'none';
+            
+            // 1초 후에 진행률 시작
+            setTimeout(simulateProgress, 1000);
+            
+            // 실제로는 여기서 리다이렉트 would happen
+            // setTimeout(() => { window.location.href = 'https://real-site.com'; }, 6000);
+        });
+    </script>
 </body>
 </html>
